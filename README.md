@@ -28,4 +28,4 @@ The demo uses synthetic geology, demand and constraints, and illustrative reduce
 
 This repository contains the packaged web demo only, including compiled Python bytecode, minified browser assets and synthetic datasets. It does not contain the complete development source or history. Bytecode is not a security boundary. Pyodide and its numerical dependencies have their own licenses.
 
-GeoDecision Community distribution: see [LICENSE](LICENSE) for Apache-2.0 terms. Developed by Green Growth Scientific. 
+GeoDecision Community distribution: see [LICENSE](LICENSE) for Apache-2.0 terms. Developed by Florian Smit. 
