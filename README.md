@@ -1,6 +1,8 @@
-# GeoDecision
+# GeoDecision — Horizon Europe proposal demonstrator
 
 **[Launch GeoDecision](https://floriansmit.github.io/geodecision-demo/)**
+
+This interactive prototype was developed specifically to visualize the GeoDecision concept proposed for a Horizon Europe geothermal research and innovation call. It is intended to complement the written proposal and allow evaluators to explore the envisioned decision-support workflow hands-on. It is not a finished project deliverable or a validated product.
 
 GeoDecision is an interactive geothermal decision-support and optimization prototype. Explore how subsurface geology, engineering design, energy demand, economics and uncertainty affect geothermal development opportunities.
 
