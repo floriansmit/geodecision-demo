@@ -35,6 +35,33 @@ jobs:
           assert not list(Path('site').rglob('browser-python.json'))
           assert 'Back to GGS website' not in Path('site/app.js').read_text()
           PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: WebKit mobile regressions
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/geodecision-mobile
+          cp tests/mobile-regression.mjs /tmp/geodecision-mobile/
+          cd /tmp/geodecision-mobile
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps webkit
+          python3 -m http.server 4181 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/site" &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:4181/ >/dev/null; then break; fi
+            sleep 0.2
+          done
+          curl -fsS http://127.0.0.1:4181/ >/dev/null
+          node mobile-regression.mjs http://127.0.0.1:4181/
+      - name: Mobile failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-regression-failure
+          path: /tmp/geodecision-mobile/mobile-*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
